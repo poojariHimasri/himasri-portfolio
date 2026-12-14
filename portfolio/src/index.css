@@ -1,0 +1,13 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:20 22 27;--fg:236 238 243;--mute:150 156 170;--card:28 31 38;--line:48 52 62;--blue:41 121 255;--violet:139 92 246}
+:root.light{--bg:247 247 249;--fg:18 20 26;--mute:90 96 110;--card:255 255 255;--line:222 225 232}
+html{scroll-behavior:smooth}
+body{@apply bg-bg text-fg font-sans antialiased;transition:background .3s,color .3s}
+::selection{background:rgb(var(--blue)/.35)}
+.container-x{@apply mx-auto w-full max-w-6xl px-6}
+.btn{@apply inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition hover:border-blue hover:text-blue}
+.btn-primary{@apply border-blue bg-blue text-white hover:bg-transparent}
+.chip{@apply rounded-full border border-line px-3 py-1 text-xs text-mute}
+@keyframes drift{from{background-position:0 0}to{background-position:64px 64px}}
+.grid-bg{background-image:linear-gradient(rgb(var(--line)/.5) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--line)/.5) 1px,transparent 1px);background-size:64px 64px;animation:drift 12s linear infinite;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%)}
+@media (prefers-reduced-motion:reduce){.grid-bg{animation:none}html{scroll-behavior:auto}}
